@@ -1,5 +1,6 @@
 package com.sam.spring.security.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -9,6 +10,7 @@ import java.security.Principal;
 
 @RestController
 @RequestMapping(value = "/api/security-demo")
+@SecurityRequirement(name = "Bearer Token")
 public class BasicController {
 
     @GetMapping
