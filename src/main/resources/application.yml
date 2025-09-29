@@ -2,9 +2,5 @@ spring:
   application:
     name: basic-authentication
 
-  security:
-    user:
-      password: test123
-
 server:
   port: 8090
