@@ -5,8 +5,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.security.Principal;
+
 @RestController
-@RequestMapping(value = "/security-demo")
+@RequestMapping(value = "/api/security-demo")
 public class BasicController {
 
     @GetMapping
@@ -24,5 +26,10 @@ public class BasicController {
     @GetMapping("/admin")
     public String adminEndPoint() {
         return "Hello Admin, what's up";
+    }
+
+    @GetMapping("/self")
+    public String me(Principal principal) {
+        return "Hello " + principal.getName();
     }
 }
