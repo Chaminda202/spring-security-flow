@@ -1,5 +1,6 @@
 package com.sam.spring.security.config;
 
+import com.sam.spring.security.jwt.AuthEntryPointJwt;
 import com.sam.spring.security.jwt.AuthTokenFilter;
 import com.sam.spring.security.jwt.JwtUtils;
 import com.sam.spring.security.service.CustomUserDetailsService;
@@ -25,6 +26,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
     private final JwtUtils jwtUtils;
     private final CustomUserDetailsService userDetailsService;
+    private final AuthEntryPointJwt authEntryPointJwt;
 
     @Bean
     public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
@@ -40,7 +42,9 @@ public class SecurityConfig {
                         "/swagger-ui.html").permitAll()
                 .anyRequest().authenticated())
                 .userDetailsService(userDetailsService)
-                .addFilterBefore(authTokenFilter, UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(authTokenFilter, UsernamePasswordAuthenticationFilter.class)
+                .exceptionHandling(exception
+                        -> exception.authenticationEntryPoint(authEntryPointJwt));
         return http.build();
     }
 

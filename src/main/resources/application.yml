@@ -25,13 +25,16 @@ spring:
 app:
   jwt:
     secret: dGhpcyBpcyB0aGUganNvbiB3ZWIgdG9rZW4gc2VjcmV0ZSBpbiBwYXlsb2FkIHRlc3QgdGVzdCB0ZXN0IHRlc3Q=
-    expiration-ms: 360000
+    access-token-expiration-ms: 360000
 
-logging:
-  level:
-    org.springframework: INFO
 
 # springdoc defaults - Swagger UI at /swagger-ui/index.html
 springdoc:
   api-docs:
     path: /v3/api-docs
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    com.sam.spring.security: DEBUG
